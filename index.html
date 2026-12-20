@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAZN3R // РАТЬ 757 — Официальный сайт</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;800;900&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050304; --bg2:#110707; --card:rgba(22,10,10,0.82);
+    --fire:#ff2a00; --gold:#ffb347; --gold2:#ffd700; --blood:#9e0000;
+    --text:#f7ebe2; --muted:#b8a096; --border:rgba(255,140,50,0.3);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Montserrat',system-ui,sans-serif;
+    overflow-x:hidden; line-height:1.55;
+  }
+  /* Курсор */
+  #cglow{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,20,.16),transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);}
+  #cdot{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 16px var(--fire);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+  @media(pointer:coarse){#cglow,#cdot{display:none;}}
+
+  /* Фон */
+  #embers{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  .bg-grad{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 0%,rgba(255,70,10,.25),transparent 45%),
+      radial-gradient(circle at 10% 70%,rgba(160,0,10,.22),transparent 45%),
+      radial-gradient(circle at 90% 80%,rgba(255,140,0,.15),transparent 45%);
+  }
+
+  /* Шапка */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 26px;background:rgba(5,3,4,.78);
+    backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,140,50,.2);
+  }
+  .logo{font-family:'Russo One',sans-serif;font-size:1.35rem;color:#fff;text-decoration:none;letter-spacing:2px;}
+  .logo span{color:var(--fire);text-shadow:0 0 12px var(--fire);}
+  nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  nav a{color:var(--text);text-decoration:none;font-weight:700;font-size:.85rem;padding:7px 12px;border-radius:999px;transition:.2s;}
+  nav a:hover{color:var(--gold);background:rgba(255,100,20,.12);}
+  @media(max-width:850px){nav a:not(.yt-nav){display:none;}}
+  .yt-nav{background:linear-gradient(135deg,#ff1a1a,#900);color:#fff!important;box-shadow:0 0 18px rgba(255,30,0,.45);}
+
+  main{position:relative;z-index:2;}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:120px 24px 70px;text-align:center;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:-1;
+    background:url('angel.jpg') center 22%/cover no-repeat;
+    opacity:.55;filter:saturate(1.1) contrast(1.05);
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(5,3,4,.75) 0%,rgba(18,7,7,.65) 50%,var(--bg) 100%);
+  }
+  .hero-inner{max-width:1050px;width:100%;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,70,20,.15);border:1px solid var(--border);
+    color:var(--gold);padding:6px 18px;border-radius:999px;
+    font-weight:800;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+  }
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 10px var(--fire);display:inline-block;}
+  .hero h1{
+    font-family:'Russo One',sans-serif;
+    font-size:clamp(3.2rem,9vw,7.2rem);line-height:.92;letter-spacing:3px;
+    background:linear-gradient(180deg,#fff 0%,#ffd27f 42%,#ff3a00 92%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 8px 35px rgba(255,60,0,.45));
+  }
+  .hero-sub{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.5rem);color:var(--gold);letter-spacing:4px;margin:10px 0 18px;}
+  .hero-quote{
+    display:inline-block;font-size:1.1rem;color:#f0d9cc;font-weight:600;
+    background:rgba(0,0,0,.55);border:1px solid var(--border);
+    padding:12px 24px;border-radius:16px;margin-bottom:26px;
+  }
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;
+    font-weight:900;text-decoration:none;font-size:.98rem;transition:.22s;
+  }
+  .btn-red{background:linear-gradient(135deg,#ff2a00,#990000);color:#fff;box-shadow:0 10px 32px rgba(255,30,0,.5);}
+  .btn-red:hover{transform:translateY(-3px) scale(1.03);}
+  .btn-gold{background:rgba(255,180,60,.12);border:1px solid var(--border);color:var(--gold2);}
+  .btn-gold:hover{background:rgba(255,180,60,.25);transform:translateY(-3px);}
+  .btn-steam{background:linear-gradient(135deg,#1b2838,#2a475e);border:1px solid #66c0f4;color:#c7d5e0;}
+  .btn-steam:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(102,192,244,.45);}
+
+  /* Бегущие баннеры */
+  .marquee{
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+    background:linear-gradient(90deg,#1a0505,#2a0a05,#1a0505);
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    font-family:'Russo One',sans-serif;font-size:1.1rem;color:var(--gold2);letter-spacing:3px;
+  }
+  .marquee-track{display:inline-block;animation:marq 20s linear infinite;}
+  .marquee.reverse .marquee-track{animation-direction:reverse;color:#ff6b4a;}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Секции */
+  .sec{max-width:1160px;margin:0 auto;padding:76px 24px;}
+  .sec-tag{color:var(--fire);font-weight:900;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+  .sec-title{font-family:'Russo One',sans-serif;font-size:clamp(1.8rem,4vw,2.9rem);color:#fff;margin-bottom:22px;}
+  .sec-title span{color:var(--gold);}
+
+  /* Манифест */
+  .manifest{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;}
+  @media(max-width:860px){.manifest{grid-template-columns:1fr;}}
+  .box{
+    background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;
+    box-shadow:0 20px 55px rgba(0,0,0,.6);
+  }
+  .box p{color:#e0cfc6;margin-bottom:14px;font-size:.98rem;}
+  .box p b{color:var(--gold2);}
+  .angel-frame{
+    border-radius:22px;overflow:hidden;border:2px solid var(--gold);
+    box-shadow:0 0 45px rgba(255,90,10,.4);position:relative;
+  }
+  .angel-frame img{width:100%;display:block;object-fit:cover;}
+  .angel-cap{
+    position:absolute;bottom:0;left:0;right:0;padding:14px;text-align:center;
+    background:linear-gradient(0deg,rgba(0,0,0,.9),transparent);
+    font-family:'Cinzel',serif;color:var(--gold2);font-weight:700;letter-spacing:2px;
+  }
+
+  /* Игры, в которые играю */
+  .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .g-card{
+    background:linear-gradient(155deg,rgba(38,14,12,.9),rgba(10,5,8,.96));
+    border:1px solid var(--border);border-radius:20px;padding:24px;
+    transition:.25s;position:relative;overflow:hidden;
+  }
+  .g-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 45px rgba(255,70,10,.25);}
+  .g-ico{font-size:2.3rem;margin-bottom:10px;}
+  .g-card h3{font-family:'Russo One',sans-serif;font-size:1.25rem;margin-bottom:8px;color:#fff;}
+  .g-card p{font-size:.88rem;color:var(--muted);margin-bottom:12px;}
+  .g-tag{display:inline-block;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(255,170,40,.15);color:var(--gold2);border:1px solid rgba(255,170,40,.3);}
+
+  /* САВВА ЛОХ */
+  .savva{
+    max-width:1060px;margin:30px auto;padding:38px 26px;border-radius:28px;text-align:center;
+    background:radial-gradient(circle at 50% 30%,rgba(180,0,0,.38),rgba(15,3,3,.95) 75%);
+    border:2px dashed var(--fire);box-shadow:0 0 50px rgba(255,0,0,.22);
+  }
+  .savva h2{font-family:'Russo One',sans-serif;font-size:clamp(2.2rem,6vw,4rem);color:#ff2a1a;text-shadow:0 0 25px #ff0000;letter-spacing:4px;}
+  .savva p{color:#e5c2bd;max-width:680px;margin:12px auto 20px;font-size:1rem;}
+  .savva-btn{
+    padding:14px 32px;border-radius:999px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,#ff1a1a,#800);color:#fff;font-weight:900;font-size:1rem;
+    box-shadow:0 0 28px rgba(255,0,0,.5);
+  }
+  .savva-count{margin-top:14px;font-weight:900;color:var(--gold2);}
+
+  /* Мои веб-игры */
+  .web-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+  .w-card{
+    display:flex;flex-direction:column;justify-content:space-between;min-height:190px;
+    padding:22px;border-radius:18px;text-decoration:none;color:#fff;
+    background:linear-gradient(150deg,rgba(35,12,12,.92),rgba(8,4,6,.96));
+    border:1px solid var(--border);transition:.22s;
+  }
+  .w-card:hover{transform:translateY(-5px);border-color:var(--gold2);box-shadow:0 14px 40px rgba(255,80,20,.28);}
+  .w-card h3{font-family:'Russo One',sans-serif;font-size:1.12rem;margin-bottom:6px;}
+  .w-card p{font-size:.84rem;color:var(--muted);}
+  .w-play{margin-top:14px;align-self:flex-start;font-weight:900;font-size:.8rem;color:var(--gold2);padding:6px 14px;border-radius:999px;background:rgba(255,180,50,.12);border:1px solid rgba(255,180,50,.3);}
+
+  /* YouTube + Steam баннеры */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:800px){.duo{grid-template-columns:1fr;}}
+  .yt-box{
+    padding:30px;border-radius:24px;
+    background:radial-gradient(circle at 90% 20%,rgba(255,0,0,.32),transparent 55%),linear-gradient(135deg,rgba(30,8,8,.96),rgba(10,4,6,.98));
+    border:1px solid rgba(255,60,60,.4);
+  }
+  .steam-box{
+    padding:30px;border-radius:24px;
+    background:radial-gradient(circle at 90% 20%,rgba(40,120,200,.3),transparent 55%),linear-gradient(135deg,rgba(12,20,30,.96),rgba(6,10,16,.98));
+    border:1px solid rgba(102,192,244,.4);
+  }
+  .yt-box h3,.steam-box h3{font-family:'Russo One',sans-serif;font-size:1.5rem;margin-bottom:8px;}
+  .yt-box p,.steam-box p{font-size:.9rem;color:#cdbdb8;margin-bottom:18px;}
+
+  /* Терминал */
+  .term{
+    background:#060405;border:1px solid var(--border);border-radius:18px;padding:22px;
+    font-family:Consolas,monospace;font-size:.9rem;color:#ffb870;line-height:1.7;
+  }
+  .term .pr{color:var(--fire);font-weight:900;}
+
+  footer{
+    text-align:center;padding:40px 20px 60px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:.88rem;
+  }
+  footer a{color:var(--gold2);text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div id="cglow"></div>
+<div id="cdot"></div>
+<canvas id="embers"></canvas>
+<div class="bg-grad"></div>
+
+<header>
+  <a href="#" class="logo">YAZN3R<span>.</span></a>
+  <nav>
+    <a href="#about">Манифест</a>
+    <a href="#games">Игры</a>
+    <a href="#savva">Савва</a>
+    <a href="#webgames">Мои игры</a>
+    <a href="#contact">Связь</a>
+    <a class="yt-nav" href="https://www.youtube.com/@yazn3r" target="_blank" rel="noopener">▶ @yazn3r</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="badge"><i></i> РАТЬ 757 • ОФИЦИАЛЬНЫЙ САЙТ</div>
+      <h1>YAZN3R</h1>
+      <div class="hero-sub">АНГЕЛ ВОЗМЕЗДИЯ • ОГОНЬ • ДВИЖ</div>
+      <div class="hero-quote">«я yazner, скоро всех выебу, удачи.»</div>
+      <div class="hero-btns">
+        <a class="btn btn-red" href="https://www.youtube.com/@yazn3r" target="_blank" rel="noopener">▶ YouTube @yazn3r</a>
+        <a class="btn btn-steam" href="https://steamcommunity.com/id/yazner/" target="_blank" rel="noopener">🎮 Мой Steam</a>
+        <a class="btn btn-gold" href="#games">🔥 Во что играю</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- БАННЕР 1 -->
+  <div class="marquee">
+    <div class="marquee-track">
+      YOUTUBE.COM/@YAZN3R /// РАТЬ 757 /// САВВА ЛОХ /// STEAM: /ID/YAZNER /// DOTA 2 /// CS2 /// MINECRAFT /// FORTNITE /// YAZN3R /// РАТЬ 757 /// САВВА ЛОХ /// STEAM: /ID/YAZNER /// DOTA 2 /// CS2 /// MINECRAFT /// FORTNITE ///
+    </div>
+  </div>
+
+  <!-- МАНИФЕСТ -->
+  <section class="sec" id="about">
+    <div class="sec-tag">// ЛИЧНОЕ ДЕЛО №757</div>
+    <h2 class="sec-title">МАНИФЕСТ <span>YAZN3R</span></h2>
+    <div class="manifest">
+      <div class="box">
+        <p><b>Кто такой yazner?</b> Это не просто ник — это стиль жизни, огонь в глазах и кодекс чести. Я иду по жизни с мечом ангела и огненным сердцем, не оглядываясь на хейтеров и сомневающихся.</p>
+        <p><b>РАТЬ 757</b> — это наш клан, наш знак, наша броня. Мы не сдаёмся, не прогибаемся и всегда идём до конца. Каждый ролик на YouTube <b>@yazn3r</b> — это заряд адреналина и чистой энергии.</p>
+        <p><b>Мой девиз:</b> «я yazner, скоро всех выебу, удачи.» Я не кидаю слов на ветер. В играх я выжимаю максимум, в жизни — живу на полную. Свет и тьма, пламя и сталь.</p>
+        <p>Здесь ты найдёшь всё обо мне: во что я играю, какие хорроры и аркады я сделал сам, мой Steam и ссылки на свежие видео. Залетай, смотри, подписывайся — тут жарко.</p>
+      </div>
+      <div class="angel-frame">
+        <img src="angel.jpg" alt="YAZN3R Ангел" onerror="this.style.minHeight='320px';this.style.background='linear-gradient(135deg,#2a0808,#120405)';">
+        <div class="angel-cap">YAZN3R • РАТЬ 757 • АНГЕЛ ПЛАМЕНИ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БАННЕР 2 -->
+  <div class="marquee reverse">
+    <div class="marquee-track">
+      САВВА ЛОХ /// САВВА ЛОХ /// САВВА ЛОХ /// YOUTUBE @YAZN3R /// РАТЬ 757 /// САВВА ЛОХ /// САВВА ЛОХ /// САВВА ЛОХ /// YOUTUBE @YAZN3R /// РАТЬ 757 ///
+    </div>
+  </div>
+
+  <!-- ИГРЫ -->
+  <section class="sec" id="games">
+    <div class="sec-tag">// ИГРОВОЙ ПРОФИЛЬ</div>
+    <h2 class="sec-title">ВО ЧТО Я <span>ИГРАЮ</span></h2>
+    <div class="games-grid">
+      <div class="g-card">
+        <div class="g-ico">⚔️</div>
+        <h3>DOTA 2</h3>
+        <p>Легендарная MOBA. Люблю жёсткие драки, Легион Командира, Ларго и доминацию на линии. Тильт не про меня — только победа.</p>
+        <span class="g-tag">MOBA • 5v5 • Ранг</span>
+      </div>
+      <div class="g-card">
+        <div class="g-ico">🔫</div>
+        <h3>COUNTER-STRIKE 2</h3>
+        <p>Стрельба, реакция, прицел в голову. AWP, AK-47 и чёткие раунды. Выхожу в клатчи и не отпускаю врага живым.</p>
+        <span class="g-tag">FPS • Шутер • Клатч</span>
+      </div>
+      <div class="g-card">
+        <div class="g-ico">⛏️</div>
+        <h3>MINECRAFT</h3>
+        <p>Мир безграничных возможностей: выживание, хардкор, редстоун и огромные базы. Строю, копаю, выживаю в ночи.</p>
+        <span class="g-tag">Песочница • Хардкор</span>
+      </div>
+      <div class="g-card">
+        <div class="g-ico">🏗️</div>
+        <h3>FORTNITE</h3>
+        <p>Билды, динамичные перестрелки и победы. Люблю агрессивный темп, эдиты и красивые финальные кадры.</p>
+        <span class="g-tag">Battle Royale • Билды</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- САВВА ЛОХ -->
+  <section class="savva" id="savva">
+    <h2>САВВА ЛОХ</h2>
+    <p>Официальное заявление на сайте YAZN3R: <b>Савва — лох!</b> Это аксиома, не требующая доказательств. Нажми на кнопку, чтобы зафиксировать этот факт ещё раз.</p>
+    <button class="savva-btn" id="savvaBtn">ЗАФИКСИРОВАТЬ: САВВА ЛОХ</button>
+    <div class="savva-count" id="savvaCount">Подтверждений: 0</div>
+  </section>
+
+  <!-- МОИ ВЕБ-ИГРЫ -->
+  <section class="sec" id="webgames">
+    <div class="sec-tag">// СОБСТВЕННЫЕ РАЗРАБОТКИ</div>
+    <h2 class="sec-title">МОИ <span>ИГРЫ</span></h2>
+    <div class="web-grid">
+      <a class="w-card" href="hub.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">🔥</div><h3>ГЛАВНЫЙ ХАБ</h3><p>Старый хаб с играми и неоновым интерфейсом.</p></div>
+        <span class="w-play">ОТКРЫТЬ →</span>
+      </a>
+      <a class="w-card" href="neighbor.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">👹</div><h3>ПРИВЕТ, СОСЕД</h3><p>3D-хоррор на 4 этажа с баннихопом и погоней.</p></div>
+        <span class="w-play">ИГРАТЬ →</span>
+      </a>
+      <a class="w-card" href="flappy-maniac.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">🪶</div><h3>FLAPPY HORROR</h3><p>Flappy Bird с маньяком с тесаком на хвосте.</p></div>
+        <span class="w-play">ИГРАТЬ →</span>
+      </a>
+      <a class="w-card" href="td.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">🏰</div><h3>TOWER DEFENSE</h3><p>Башни, волны врагов и яркие способности.</p></div>
+        <span class="w-play">ИГРАТЬ →</span>
+      </a>
+      <a class="w-card" href="cs2.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">🔫</div><h3>CS2 MINI</h3><p>3D-шутер от первого лица с ботами.</p></div>
+        <span class="w-play">ИГРАТЬ →</span>
+      </a>
+      <a class="w-card" href="silent-house.html">
+        <div><div style="font-size:1.8rem;margin-bottom:8px;">🕯️</div><h3>ТИХИЙ ДОМ</h3><p>Хоррор с рейкастингом, свечами и монстром на слух.</p></div>
+        <span class="w-play">ИГРАТЬ →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- YOUTUBE + STEAM -->
+  <section class="sec" id="contact">
+    <div class="sec-tag">// ССЫЛКИ И КОНТАКТЫ</div>
+    <h2 class="sec-title">МОИ <span>ПЛОЩАДКИ</span></h2>
+    <div class="duo">
+      <div class="yt-box">
+        <h3>▶ YOUTUBE @YAZN3R</h3>
+        <p>Все свежие видео, нарезки, хорроры и движ — на моём канале. Подписывайся, жми колокольчик, пиши комменты.</p>
+        <a class="btn btn-red" href="https://www.youtube.com/@yazn3r" target="_blank" rel="noopener">ОТКРЫТЬ КАНАЛ @yazn3r</a>
+      </div>
+      <div class="steam-box">
+        <h3>🎮 STEAM PROFILE</h3>
+        <p>Dota 2, CS2 и другие тайтлы. Добавляй в друзья и заходи на катку.</p>
+        <a class="btn btn-steam" href="https://steamcommunity.com/id/yazner/" target="_blank" rel="noopener">STEAMCOMMUNITY.COM/ID/YAZNER</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТЕРМИНАЛ -->
+  <section class="sec">
+    <div class="sec-tag">// ЛОГ СИСТЕМЫ</div>
+    <h2 class="sec-title">ТЕРМИНАЛ <span>YAZN3R</span></h2>
+    <div class="term">
+      <div><span class="pr">root@yazner:~#</span> whoami</div>
+      <div>yazner // рать 757 // статус: АНГЕЛ В ОГНЕ</div>
+      <div><span class="pr">root@yazner:~#</span> check savva</div>
+      <div>САВВА: ЛОХ (100%)</div>
+      <div><span class="pr">root@yazner:~#</span> youtube --open</div>
+      <div>https://www.youtube.com/@yazn3r</div>
+      <div><span class="pr">root@yazner:~#</span> steam --open</div>
+      <div>https://steamcommunity.com/id/yazner/</div>
+      <div><span class="pr">root@yazner:~#</span> launch games</div>
+      <div>Dota 2 • CS2 • Minecraft • Fortnite • YAZN3R Horrors</div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>YAZN3R • РАТЬ 757</strong> • <a href="https://www.youtube.com/@yazn3r" target="_blank" rel="noopener">YouTube @yazn3r</a> • <a href="https://steamcommunity.com/id/yazner/" target="_blank" rel="noopener">Steam</a> • Савва лох
+  </footer>
+
+</main>
+
+<script>
+// Курсор
+var cg=document.getElementById('cglow'), cd=document.getElementById('cdot');
+var mx=innerWidth/2, my=innerHeight/2, gx=mx, gy=my;
+addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; cd.style.left=mx+'px'; cd.style.top=my+'px'; });
+(function mc(){ gx+=(mx-gx)*.12; gy+=(my-gy)*.12; cg.style.left=gx+'px'; cg.style.top=gy+'px'; requestAnimationFrame(mc); })();
+
+// Кнопка Савва лох
+var sc=0;
+document.getElementById('savvaBtn').addEventListener('click',function(){
+  sc++;
+  document.getElementById('savvaCount').textContent='Подтверждений: '+sc+' (Савва лох!)';
+});
+
+// Искры на фоне
+var cvs=document.getElementById('embers'), ctx=cvs.getContext('2d'), W, H, arr=[];
+function rz(){ W=cvs.width=innerWidth; H=cvs.height=innerHeight; }
+rz(); addEventListener('resize',rz);
+for(var i=0;i<65;i++) arr.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.5,vy:Math.random()*1.1+.3,vx:(Math.random()-.5)*.4,a:Math.random()*.65+.2});
+(function dr(){
+  ctx.clearRect(0,0,W,H);
+  for(var i=0;i<arr.length;i++){
+    var e=arr[i]; e.y-=e.vy; e.x+=e.vx; if(e.y<-10){ e.y=H+10; e.x=Math.random()*W; }
+    var g=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r*4);
+    g.addColorStop(0,'rgba(255,195,80,'+e.a+')');
+    g.addColorStop(1,'rgba(255,40,0,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(e.x,e.y,e.r*4,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(dr);
+})();
+</script>
+</body>
+</html>
